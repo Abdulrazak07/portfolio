@@ -8,6 +8,7 @@ import reasonablemovers from "../public/reasonableMovers.png"
 import isthiri from "../public/isthiri.png"
 import portfolio from "../public/portfolio.png";
 import featherWood from "../public/featherWood.png"
+import tamilzo from "../public/tamilzo.png";
 import sRamalingam from "../public/s-ramalingam.png";
 import StupidNodeCli from "../public/stupid-node-cli.png";
 import cmsBlog from "../public/cms-blog.png";
@@ -203,6 +204,15 @@ const allProjects = [
     link: "https://www.isthiri.com/",
     image: isthiri,
     github: "https://github.com/Abdulrazak07/isthiri",
+  },
+  {
+    type: "Quick Commerce App",
+    title: "Tamilzo",
+    summary:
+      "Tamilzo is a quick-commerce grocery delivery platform inspired by Zepto, built to provide a fast and seamless online shopping experience. Developed using Next.js and React.js, the platform includes product management, category-based browsing, cart and checkout flow, and mobile-optimized UI for efficient grocery ordering and delivery",
+    link: "https://www.tamilzo.com/",
+    image: tamilzo,
+    github: "https://github.com/Abdulrazak07/tamilzo",
   },
   {
     type: "Business Website",
