@@ -171,11 +171,11 @@ const Projects = () => {
         <div className="col-span-12">
           <FeaturedProject {...allProjects[0]} />
         </div>
-        
+
         <div className="col-span-12 md:col-span-6">
           <Project {...allProjects[1]} />
         </div>
-           <div className="col-span-12 md:col-span-6">
+        <div className="col-span-12 md:col-span-6">
           <Project {...allProjects[2]} />
         </div>
 
@@ -183,10 +183,10 @@ const Projects = () => {
           <FeaturedProject {...allProjects[3]} />
         </div>
 
-          <div className="col-span-12 md:col-span-6">
+        <div className="col-span-12 md:col-span-6">
           <Project {...allProjects[4]} />
         </div>
-        
+
 
       </div>
     </>
@@ -209,7 +209,7 @@ const allProjects = [
     type: "Quick Commerce App",
     title: "Tamilzo",
     summary:
-      "Tamilzo is a quick-commerce grocery delivery platform inspired by Zepto, built to provide a fast and seamless online shopping experience. Developed using Next.js and React.js, the platform includes product management, category-based browsing, cart and checkout flow, and mobile-optimized UI for efficient grocery ordering and delivery",
+      "Tamilzo is a quick-commerce grocery delivery platform inspired by Zepto, built using Next.js and React.js. It offers fast online grocery ordering with category-based browsing, cart management, and a mobile-optimized shopping experience for users.",
     link: "https://www.tamilzo.com/",
     image: tamilzo,
     github: "https://github.com/Abdulrazak07/tamilzo",
