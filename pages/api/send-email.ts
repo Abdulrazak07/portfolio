@@ -22,7 +22,7 @@ export default async function handler(
       } else if (name.length < 2) {
         res.status(400).json({ error: "Name too short" });
         return;
-      } else if (name.length > 50) {
+      } else if (name.length > 101) {
         res.status(400).json({ error: "Name too long" });
         return;
       } else if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) === false) {

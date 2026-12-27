@@ -3,11 +3,11 @@ import { useTheme } from "next-themes";
 import Icons from "../Icons";
 
 export function ThemeToggle(props: React.ComponentProps<"button">) {
-  const { setTheme, theme } = useTheme();
+  const { setTheme, resolvedTheme } = useTheme();
 
   return (
     <button
-      onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+      onClick={() => setTheme(resolvedTheme === "light" ? "dark" : "light")}
       {...props}
     >
       <Icons.sun className="hidden h-[1.5rem] w-[1.3rem] dark:block" />

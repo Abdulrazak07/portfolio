@@ -18,14 +18,18 @@ import React from "react";
 import { cn } from "@/lib/utils";
 
 const productSchema = z.object({
-  name: z
+  firstName: z
     .string()
-    .min(5, {
-      message: "Name must be at least 5 characters long",
+    .trim()
+    .min(2, {
+      message: "First name must be at least 2 characters long",
     })
     .max(50, {
-      message: "Name must be at most 50 characters long",
+      message: "First name must be at most 50 characters long",
     }),
+  lastName: z.string().trim().max(50, {
+    message: "Last name must be at most 50 characters long",
+  }),
   message: z
     .string()
     .min(10, {
@@ -48,16 +52,19 @@ export default function Contact() {
   const form = useForm<z.infer<typeof productSchema>>({
     resolver: zodResolver(productSchema),
     defaultValues: {
-      name: "",
+      firstName: "",
+      lastName: "",
       message: "",
       email: "",
     },
   });
 
   async function onSubmit(values: z.infer<typeof productSchema>) {
-    const { name, email, message } = values;
+    const { firstName, lastName, email, message } = values;
+    const name = `${firstName} ${lastName}`.trim();
+    setNotification(null);
     try {
-      await fetch("/api/send-email", {
+      const response = await fetch("/api/send-email", {
         method: "POST",
         body: JSON.stringify({
           name,
@@ -65,6 +72,10 @@ export default function Contact() {
           message,
         }),
       });
+
+      if (!response.ok) {
+        throw new Error("Failed to send message");
+      }
 
       form.reset();
       setNotification({
@@ -96,14 +107,14 @@ export default function Contact() {
         once: true,
       }}
     >
-      <h2 className="text-4xl my-7 font-semibold text-left md:text-5xl text-black pt-20">
+      <h2 className="text-4xl my-7 font-semibold text-left md:text-5xl pt-20">
         Let&apos;s work together
       </h2>
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit) as unknown as undefined}>
           <FormField
-            name="name"
+            name="firstName"
             control={form.control}
             render={({ field }) => (
               <FormItem className="py-2 md:w-1/2 md:inline-block md:pe-2 align-top">
@@ -116,8 +127,8 @@ export default function Contact() {
             )}
           />
 
-<FormField
-            name="name"
+          <FormField
+            name="lastName"
             control={form.control}
             render={({ field }) => (
               <FormItem className="py-2 md:w-1/2 md:inline-block md:pe-2 align-top">
