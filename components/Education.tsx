@@ -17,7 +17,7 @@ const Details = ({
   place: string;
   info: string;
   institution: string;
-  link: string;
+  link?: string;
 }) => {
   const ref = useRef<HTMLLIElement>(null);
 
@@ -34,9 +34,13 @@ const Details = ({
       >
         <h3 className="capitalize font-bold md:text-2xl sm:text-xl text-lg">
           {type}&nbsp;
-          <a className="capitalize text-primary" href={link} target="_blank">
-            @{institution}
-          </a>
+          {link ? (
+            <a className="capitalize text-primary" href={link} target="_blank">
+              @{institution}
+            </a>
+          ) : (
+            <span>@{institution}</span>
+          )}
         </h3>
         <span className="capitalize opacity-70 font-medium text-sm sm:text-base">
           {period} | {place}
@@ -92,14 +96,5 @@ const allEducation = [
     place: "Pattukottai, Thanjavur",
     info: "Completed Higher Secondary with a total percentage of 65%.",
     institution: "Abu Matriculation Higher Secondary School",
-    link: "",
-  },
-  {
-    type: "High School",
-    period: " - 2016",
-    place: "Pattukottai, Thanjavur",
-    info: "Completed Higher Secondary with a total percentage of 85%.",
-    institution: "Abu Matriculation Higher Secondary School",
-    link: "",
   },
 ];
