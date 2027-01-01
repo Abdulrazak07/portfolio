@@ -94,7 +94,7 @@ const Header = () => {
               <Icons.github className="w-6" />
             </IconLink>
             <IconLink
-              href="https://www.linkedin.com/in/abdul-razak-534a16215/"
+              href="https://www.linkedin.com/in/abdul-razak-a8727b227/"
               target="_blank"
               type="LinkedIn"
             >
@@ -139,7 +139,7 @@ const Header = () => {
             <Icons.github className="w-6" />
           </IconLink>
           <IconLink
-              href="https://www.linkedin.com/in/abdul-razak-534a16215/"
+              href="https://www.linkedin.com/in/abdul-razak-a8727b227/"
               target="_blank"
             type="LinkedIn"
           >
