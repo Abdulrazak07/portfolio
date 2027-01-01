@@ -76,10 +76,18 @@ export default Experience;
 
 const experiences = [
   {
+    position: "Freelance Web Developer",
+    company: "Self-employed",
+    link: "/projects",
+    period: "2025 - Present",
+    address: "India",
+    work: "Building websites and web apps for clients with Next.js, React and Tailwind CSS. Projects include Reasonable Movers (moving company website), Featherwood (furniture e-commerce store) and Tamilzo (quick-commerce grocery delivery platform).",
+  },
+  {
     position: "Solution consultant",
     company: "Francium tech",
     link: "/",
-    period: "2023 - Present",
+    period: "2023 - 2025",
     address: "Padur, Chennai",
     work: "Worked mostly as Front End Engineer, Gained immense knowledge on working with large scale applications, (Fi Navigator) Was able to work on multiple Repos, (Libraries, CMS, API, etc) and had opportunity to fix several bugs and develop debugging skills.",
   },

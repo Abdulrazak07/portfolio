@@ -71,15 +71,15 @@ export default About;
 
 const highlights = [
   {
-    digit: 5,
+    digit: 10,
     description: "Projects Completed",
   },
   {
-    digit: 2,
+    digit: 8,
     description: "Happy Clients",
   },
   {
-    digit: 1,
+    digit: 3,
     description: "Years of Experience",
   },
 ];
