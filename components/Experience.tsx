@@ -86,7 +86,7 @@ const experiences = [
   {
     position: "Solution consultant",
     company: "Francium tech",
-    link: "/",
+    link: "https://francium.tech/",
     period: "2023 - 2025",
     address: "Padur, Chennai",
     work: "Worked mostly as Front End Engineer, Gained immense knowledge on working with large scale applications, (Fi Navigator) Was able to work on multiple Repos, (Libraries, CMS, API, etc) and had opportunity to fix several bugs and develop debugging skills.",

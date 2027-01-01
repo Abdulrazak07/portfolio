@@ -163,7 +163,7 @@ const Projects = () => {
     <>
       <Head>
         <title>Projects</title>
-        <meta name="description" content="Projects by Grace Razak" />
+        <meta name="description" content="Projects by Abdul Razak" />
       </Head>
       <TransitionEffect />
       <AnimatedHeading>Projects</AnimatedHeading>

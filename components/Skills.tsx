@@ -85,6 +85,13 @@ const Skills = () => {
         />
         <Skill skill="Linux" x="0" y="-25vh" url="https://www.linux.org/" />
         <Skill skill="Git" x="0" y="25vh" url="https://git-scm.com/" />
+        <Skill skill="Next.js" x="-15vw" y="-34vh" url="https://nextjs.org/" />
+        <Skill
+          skill="Tailwind"
+          x="15vw"
+          y="34vh"
+          url="https://tailwindcss.com/"
+        />
       </div>
     </>
   );
