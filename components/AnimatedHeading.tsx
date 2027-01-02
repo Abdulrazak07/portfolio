@@ -3,7 +3,8 @@ import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
 type Props = {
-  children: string;
+  // Text is animated word by word; any other element gets its own line.
+  children: React.ReactNode;
   className?: string;
 };
 
@@ -14,8 +15,7 @@ const quote = {
   animate: {
     opacity: 1,
     transition: {
-      delay: 0.2,
-      staggerChildren: 0.1,
+      staggerChildren: 0.06,
     },
   },
 };
@@ -45,22 +45,33 @@ const AnimatedHeading = (props: Props) => {
     >
       <motion.h1
         className={cn(
-          "inline-block w-ful font-bold capitalize mb-5 text-4xl sm:text-5xl md:text-6xl lg:text-8xl lg:mb-10",
+          "inline-block w-full font-bold capitalize mb-5 text-4xl sm:text-5xl md:text-6xl lg:text-8xl lg:mb-10",
           props.className
         )}
         variants={quote}
         initial="initial"
         animate={isInView ? "animate" : "initial"}
       >
-        {props.children.split(" ").map((word, index) => (
-          <motion.span
-            key={word + index}
-            className="inline-block"
-            variants={wordVariant}
-          >
-            {word}&nbsp;
-          </motion.span>
-        ))}
+        {React.Children.toArray(props.children).flatMap((child, i) =>
+          typeof child === "string" ? (
+            child
+              .trim()
+              .split(/\s+/)
+              .map((word, j) => (
+                <motion.span
+                  key={`${i}-${j}`}
+                  className="inline-block"
+                  variants={wordVariant}
+                >
+                  {word}&nbsp;
+                </motion.span>
+              ))
+          ) : (
+            <motion.span key={i} className="block" variants={wordVariant}>
+              {child}
+            </motion.span>
+          )
+        )}
       </motion.h1>
     </div>
   );

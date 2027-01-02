@@ -20,17 +20,30 @@ const config: Config = {
       animation: {
         "spin-slow": "spin 8s linear infinite",
         "bounce-down": "bounce-down 1.5s ease-in-out infinite",
+        drift: "drift 18s ease-in-out infinite",
+        "drift-reverse": "drift 24s ease-in-out infinite reverse",
+        shine: "shine 5s ease-in-out infinite",
       },
       keyframes: {
         "bounce-down": {
           "0%, 100%": { transform: "translateY(0) rotate(90deg)" },
           "50%": { transform: "translateY(8px) rotate(90deg)" },
         },
+        drift: {
+          "0%, 100%": { transform: "translate(0, 0)" },
+          "33%": { transform: "translate(18vw, 12vh)" },
+          "66%": { transform: "translate(6vw, 28vh)" },
+        },
+        shine: {
+          "0%, 70%": { transform: "translateX(-200%) skewX(-15deg)" },
+          "100%": { transform: "translateX(450%) skewX(-15deg)" },
+        },
       },
       fontFamily: {
         mont: ["var(--font-mont)", ...fontFamily.sans],
       },
       backgroundImage: {
+        glow: "radial-gradient(closest-side, hsl(var(--primary)), transparent)",
         circular:
           "repeating-radial-gradient(hsl(var(--primary)) 2px,hsl(var(--background)) 5px,hsl(var(--background)) 40px)",
         "circular-sm":

@@ -7,9 +7,11 @@ import Icons from "@/components/Icons";
 import HireMe from "@/components/HireMe";
 import TransitionEffect from "@/components/TransitionEffect";
 import ContactForm from "@/components/ContactForm";
+import Glow from "@/components/Glow";
 import Highlights from "@/components/Highlights";
 import Projects from "@/components/Projects";
 import Reveal from "@/components/Reveal";
+import RotatingWord from "@/components/RotatingWord";
 import Seo from "@/components/Seo";
 import { motion } from "framer-motion";
 
@@ -29,6 +31,7 @@ export default function Home() {
         path="/"
       />
       <TransitionEffect />
+      <Glow />
       <section className="grid w-full grid-cols-8 items-center gap-y-10 pt-8 lg:gap-x-16 lg:pt-12">
         <div className="lg:col-span-4 col-span-8">
           <Reveal>
@@ -36,10 +39,15 @@ export default function Home() {
               Hi, I&apos;m Razak 👋
             </p>
           </Reveal>
-          <AnimatedHeading className="mb-2 normal-case text-center text-4xl sm:text-5xl md:text-5xl lg:mb-4 lg:text-left lg:text-5xl xl:text-6xl">
-            I build fast, modern websites that bring you customers.
+          <AnimatedHeading className="mb-2 normal-case text-center text-4xl leading-tight sm:text-5xl sm:leading-tight md:text-5xl md:leading-tight lg:mb-4 lg:text-left lg:text-[2.5rem] lg:leading-tight xl:text-5xl xl:leading-tight 2xl:text-6xl 2xl:leading-tight">
+            I build fast, modern
+            <RotatingWord
+              words={["websites", "online stores", "web apps"]}
+              label="websites, online stores and web apps"
+            />
+            that bring you customers.
           </AnimatedHeading>
-          <Reveal delay={0.6}>
+          <Reveal delay={0.2}>
             <p className="text-center text-lg font-medium lg:text-left">
               I design and build business websites, online stores and web apps,
               from first idea to launch.
@@ -47,9 +55,13 @@ export default function Home() {
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
               <Link
                 href="/#contact"
-                className="rounded-lg border-2 border-primary bg-primary px-4 py-2.5 font-semibold text-primary-foreground hover:bg-transparent hover:bg-none hover:text-primary dark:hover:bg-none dark:hover:text-foreground sm:px-6 sm:text-lg"
+                className="relative overflow-hidden rounded-lg border-2 border-primary bg-primary px-4 py-2.5 font-semibold text-primary-foreground hover:bg-transparent hover:bg-none hover:text-primary dark:hover:bg-none dark:hover:text-foreground sm:px-6 sm:text-lg"
               >
                 Start a project
+                <span
+                  aria-hidden
+                  className="absolute inset-y-0 left-0 w-1/3 bg-white/30 motion-safe:animate-shine motion-reduce:hidden"
+                />
               </Link>
               <Link
                 href="/#projects"
@@ -62,7 +74,7 @@ export default function Home() {
           </Reveal>
         </div>
 
-        <Reveal className="relative col-span-8 h-fit lg:col-span-4" delay={0.3}>
+        <Reveal className="relative col-span-8 h-fit lg:col-span-4" delay={0.1}>
           <motion.div
             animate={{ y: [0, -12, 0] }}
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
