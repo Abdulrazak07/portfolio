@@ -75,7 +75,7 @@ const Header = () => {
             <MobileNavItem onClick={onMobileLinkClick} href="/about">
               About
             </MobileNavItem>
-            <MobileNavItem onClick={onMobileLinkClick} href="/projects">
+            <MobileNavItem onClick={onMobileLinkClick} href="/#projects">
               Projects
             </MobileNavItem>
             {/* <MobileNavItem
@@ -114,7 +114,7 @@ const Header = () => {
         <nav className="flex gap-5">
           <NavItem href="/">Home</NavItem>
           <NavItem href="/about">About</NavItem>
-          <NavItem href="/projects">Projects</NavItem>
+          <NavItem href="/#projects">Projects</NavItem>
           {/* <NavItem href={process.env.NEXT_PUBLIC_BLOG_URL || "/"}>Blog</NavItem> */}
         </nav>
         <IconLink

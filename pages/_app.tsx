@@ -1,11 +1,12 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import ScrollProgress from "@/components/ScrollProgress";
 import "@/styles/globals.css";
 import { ThemeProvider } from "next-themes";
 import type { AppProps } from "next/app";
 import { Montserrat } from "next/font/google";
 import Head from "next/head";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, MotionConfig } from "framer-motion";
 import { useRouter } from "next/router";
 
 const montserrat = Montserrat({
@@ -39,15 +40,18 @@ export default function App({ Component, pageProps }: AppProps) {
         />
         <link rel="manifest" href="favicons/site.webmanifest" />
       </Head>
-      <Header />
-      <main
-        className={`${montserrat.variable} font-mont min-h-[calc(100vh-10rem)] grid place-items-center container`}
-      >
-        <AnimatePresence initial={false} mode="wait">
-          <Component key={router.asPath} {...pageProps} />
-        </AnimatePresence>
-      </main>
-      <Footer />
+      <MotionConfig reducedMotion="user">
+        <ScrollProgress />
+        <Header />
+        <main
+          className={`${montserrat.variable} font-mont min-h-[calc(100vh-10rem)] grid place-items-center container`}
+        >
+          <AnimatePresence initial={false} mode="wait">
+            <Component key={router.pathname} {...pageProps} />
+          </AnimatePresence>
+        </main>
+        <Footer />
+      </MotionConfig>
     </ThemeProvider>
   );
 }

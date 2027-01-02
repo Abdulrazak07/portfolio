@@ -78,7 +78,7 @@ const experiences = [
   {
     position: "Freelance Web Developer",
     company: "Self-employed",
-    link: "/projects",
+    link: "/#projects",
     period: "2025 - Present",
     address: "India",
     work: "Building websites and web apps for clients with Next.js, React and Tailwind CSS. Projects include Reasonable Movers (moving company website), Featherwood (furniture e-commerce store) and Tamilzo (quick-commerce grocery delivery platform).",

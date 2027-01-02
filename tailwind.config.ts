@@ -19,6 +19,13 @@ const config: Config = {
     extend: {
       animation: {
         "spin-slow": "spin 8s linear infinite",
+        "bounce-down": "bounce-down 1.5s ease-in-out infinite",
+      },
+      keyframes: {
+        "bounce-down": {
+          "0%, 100%": { transform: "translateY(0) rotate(90deg)" },
+          "50%": { transform: "translateY(8px) rotate(90deg)" },
+        },
       },
       fontFamily: {
         mont: ["var(--font-mont)", ...fontFamily.sans],

@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 
 type Props = {
   children: string;
@@ -14,7 +14,7 @@ const quote = {
   animate: {
     opacity: 1,
     transition: {
-      delay: 0.5,
+      delay: 0.2,
       staggerChildren: 0.1,
     },
   },
@@ -35,8 +35,14 @@ const wordVariant = {
 };
 
 const AnimatedHeading = (props: Props) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true });
+
   return (
-    <div className="w-full mx-auto py-2 flex items-center justify-center text-center overflow-hidden">
+    <div
+      ref={ref}
+      className="w-full mx-auto py-2 flex items-center justify-center text-center overflow-hidden"
+    >
       <motion.h1
         className={cn(
           "inline-block w-ful font-bold capitalize mb-5 text-4xl sm:text-5xl md:text-6xl lg:text-8xl lg:mb-10",
@@ -44,7 +50,7 @@ const AnimatedHeading = (props: Props) => {
         )}
         variants={quote}
         initial="initial"
-        animate="animate"
+        animate={isInView ? "animate" : "initial"}
       >
         {props.children.split(" ").map((word, index) => (
           <motion.span
