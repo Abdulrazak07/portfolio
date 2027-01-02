@@ -1,8 +1,10 @@
 import { useScroll } from "framer-motion";
 import { motion } from "framer-motion";
 import { useRef } from "react";
+import Link from "next/link";
 import BulletIcon from "./BulletIcon";
 import AnimatedHeading from "./AnimatedHeading";
+import Reveal from "./Reveal";
 
 const Details = ({
   position,
@@ -24,25 +26,25 @@ const Details = ({
   return (
     <li
       ref={ref}
-      className="my-8 first:mt-0 last:mb-0 md:w-[60%] mx-auto flex flex-col items-start justify-between w-[80%]"
+      className="relative my-12 pl-12 first:mt-0 last:mb-0 sm:pl-20 md:pl-24"
     >
       <BulletIcon reference={ref} />
-      <motion.div
-        initial={{ y: 50 }}
-        whileInView={{ y: 0 }}
-        transition={{ duration: 0.5, type: "spring" }}
-      >
+      <Reveal>
         <h3 className="capitalize font-bold md:text-2xl sm:text-xl text-lg">
-          {position}&nbsp;
-          <a className="capitalize text-primary dark:text-bk-purple-300" href={link} target="_blank">
+          {position}{" "}
+          <Link
+            className="capitalize text-primary dark:text-bk-purple-300"
+            href={link}
+            target={link.startsWith("/") ? undefined : "_blank"}
+          >
             @{company}
-          </a>
+          </Link>
         </h3>
         <span className="capitalize opacity-70 font-medium text-sm sm:text-base">
           {period} | {address}
         </span>
-        <p className="font-medium w-full text-sm md:text-base">{work}</p>
-      </motion.div>
+        <p className="mt-1 font-medium w-full text-sm md:text-base">{work}</p>
+      </Reveal>
     </li>
   );
 };
@@ -51,18 +53,20 @@ const Experience = () => {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start end", "center start"],
+    offset: ["start 75%", "end 60%"],
   });
 
   return (
     <>
-      <AnimatedHeading className="pt-10">Experience</AnimatedHeading>
-      <div className="w-full md:w-[90%] lg:w-3/4 mx-auto relative" ref={ref}>
+      <AnimatedHeading as="h2" className="normal-case pt-16 sm:pt-24 lg:text-6xl">
+        Experience
+      </AnimatedHeading>
+      <div className="relative mx-auto w-full max-w-4xl" ref={ref}>
         <motion.div
           style={{ scaleY: scrollYProgress }}
           className="absolute left-[19px] sm:left-7 md:left-9 top-1 sm:w-1 w-[2px] h-full bg-primary origin-top"
         />
-        <ul className="w-full sm:ml-4 ml-2">
+        <ul className="w-full">
           {experiences.map((experience, i) => (
             <Details key={experience.company + i} {...experience} />
           ))}

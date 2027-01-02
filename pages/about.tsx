@@ -1,61 +1,79 @@
+import ActionButtons from "@/components/ActionButtons";
 import AnimatedHeading from "@/components/AnimatedHeading";
-import Image from "next/image";
-import profilePic from "../public/aboutPic.jpeg";
-import Skills from "@/components/Skills";
-import Experience from "@/components/Experience";
 import Education from "@/components/Education";
+import Experience from "@/components/Experience";
+import FramedPhoto from "@/components/FramedPhoto";
+import Glow from "@/components/Glow";
 import Highlights from "@/components/Highlights";
+import Reveal from "@/components/Reveal";
 import Seo from "@/components/Seo";
+import Skills from "@/components/Skills";
 import TransitionEffect from "@/components/TransitionEffect";
-// import ParticleComponent from "@/background_animination/js";
-// import ParticleBackgroundEffect from "@/components/ParticleBackgroundEffect";
+import profilePic from "../public/aboutPic.jpeg";
 
 const About = () => {
   return (
     <>
       <Seo
         title="About Abdul Razak | Freelance Web Developer"
-        description="Abdul Razak is a full-stack web developer based in India. See his skills, experience and education."
+        description="I'm Abdul Razak, a freelance web developer based in India. See my skills, experience and education."
         path="/about"
       />
       <TransitionEffect />
-      <AnimatedHeading>A little about me</AnimatedHeading>
-      <section className="grid grid-cols-8 md:gap-16">
-        <div className="items-start justify-start pt-10 lg:col-span-4 col-span-8">
-          <h2 className="mb-4 text-lg font-bold opacity-70">BIOGRAPHY</h2>
-          <p className="font-medium ">
-            Hi, I&apos;m <strong>Razak</strong>, a full-stack developer based in
-            India. I enjoy creating things that live on the internet, whether
-            that be websites, applications, or anything in between. My goal is
-            to always build products that provide pixel-perfect, performant
-            experiences.
-          </p>
-          <p className="my-4 font-medium">
-            I believe a good application is not just about how it looks, but
-            also about how it works and how fast it loads. I keep that in mind
-            in everything I build.
-          </p>
-          <p className="font-medium">
-            Whether I&apos;m working on a web app, mobile app, or a hybrid app,
-            I always strive to build scalable products. I am always looking for
-            opportunities to work with passionate people and exciting products.
-          </p>
+      <Glow />
+      {/* Two lines on every phone, so nothing moves when the font loads. */}
+      <AnimatedHeading className="max-w-[8em] text-balance normal-case sm:max-w-none lg:text-7xl">
+        A little about me
+      </AnimatedHeading>
+      <section className="grid w-full items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="space-y-5 font-medium">
+          <Reveal immediate>
+            <p className="text-xl font-semibold sm:text-2xl">
+              Hi, I&apos;m Razak, a freelance web developer based in India. I
+              build websites, online stores and web apps for businesses.
+            </p>
+          </Reveal>
+          <Reveal immediate delay={0.1}>
+            <p>
+              I studied Computer Science Engineering, then worked at Francium
+              Tech from 2023 to 2025 on large-scale web applications. Since 2025
+              I&apos;ve been freelancing, with projects such as Reasonable
+              Movers, Featherwood and Tamilzo.
+            </p>
+          </Reveal>
+          <Reveal immediate delay={0.2}>
+            <p>
+              I care about how a website looks, how easy it is to use and how
+              fast it loads. When you work with me, you talk directly to the
+              person building your website.
+            </p>
+          </Reveal>
         </div>
-        <div className="col-span-8 relative rounded-2xl p-8 border-2 border-primary bg-background h-fit lg:col-span-4 my-5 sm:my-8 md:my-0">
-          <div className="absolute top-0 -right-3 -z-10 w-[102%] h-[103%] rounded-[2rem] bg-primary" />
-          <Image
-            src={profilePic}
-            alt="Abdul Razak"
-            className="rounded-2xl dark:brightness-75"
-            priority
-            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 50vw"
-          />
-        </div>
-        <Highlights className="col-span-8" />
+        <Reveal
+          immediate
+          delay={0.1}
+          className="order-first mx-auto w-full max-w-lg lg:order-none lg:max-w-none"
+        >
+          <FramedPhoto photo={profilePic} />
+        </Reveal>
       </section>
+      <Reveal className="mt-16 w-full max-w-4xl lg:mt-24">
+        <Highlights />
+      </Reveal>
       <Skills />
       <Experience />
       <Education />
+      <Reveal className="mb-20 mt-24 w-full sm:mb-28 sm:mt-32">
+        <section className="text-center">
+          <h2 className="text-balance text-3xl font-bold sm:text-4xl md:text-5xl">
+            Have a project in mind?
+          </h2>
+          <p className="mb-6 mt-4 text-lg font-medium">
+            Tell me what you need, and let&apos;s build it together.
+          </p>
+          <ActionButtons />
+        </section>
+      </Reveal>
     </>
   );
 };

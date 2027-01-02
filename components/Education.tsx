@@ -1,100 +1,42 @@
-import { useScroll } from "framer-motion";
-import { motion } from "framer-motion";
-import { useRef } from "react";
-import BulletIcon from "./BulletIcon";
 import AnimatedHeading from "./AnimatedHeading";
+import DrawnIcon from "./DrawnIcon";
+import Reveal from "./Reveal";
+import Tilt from "./Tilt";
 
-const Details = ({
-  type,
-  period,
-  place,
-  info,
-  institution,
-  link,
-}: {
-  type: string;
-  period: string;
-  place: string;
-  info: string;
-  institution: string;
-  link?: string;
-}) => {
-  const ref = useRef<HTMLLIElement>(null);
+const graduationCap = [
+  "M12 4L2 9l10 5 10-5-10-5z",
+  "M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5",
+  "M22 9v6",
+];
 
-  return (
-    <li
-      ref={ref}
-      className="my-8 first:mt-0 last:mb-0 md:w-[60%] mx-auto flex flex-col items-start justify-between w-[80%]"
-    >
-      <BulletIcon reference={ref} />
-      <motion.div
-        initial={{ y: 50 }}
-        whileInView={{ y: 0 }}
-        transition={{ duration: 0.5, type: "spring" }}
-      >
-        <h3 className="capitalize font-bold md:text-2xl sm:text-xl text-lg">
-          {type}&nbsp;
-          {link ? (
-            <a className="capitalize text-primary dark:text-bk-purple-300" href={link} target="_blank">
-              @{institution}
+const Education = () => (
+  <>
+    <AnimatedHeading as="h2" className="normal-case pt-16 sm:pt-24 lg:text-6xl">
+      Education
+    </AnimatedHeading>
+    <Reveal className="w-full max-w-4xl">
+      <Tilt maxDegrees={1}>
+        <article className="flex flex-col items-center gap-6 rounded-2xl border-2 border-primary bg-background p-6 text-center shadow-xl sm:flex-row sm:p-8 sm:text-left">
+          <DrawnIcon paths={graduationCap} className="h-20 w-20 shrink-0" />
+          <div>
+            <h3 className="text-balance text-xl font-bold sm:text-2xl">
+              Bachelor of Technology in Computer Science Engineering
+            </h3>
+            <a
+              className="font-semibold text-primary dark:text-bk-purple-300"
+              href="https://crescent.education/"
+              target="_blank"
+            >
+              B.S. Abdur Rahman Crescent Institute of Science &amp; Technology
             </a>
-          ) : (
-            <span>@{institution}</span>
-          )}
-        </h3>
-        <span className="capitalize opacity-70 font-medium text-sm sm:text-base">
-          {period} | {place}
-        </span>
-        <p className="font-medium w-full text-sm md:text-base">{info}</p>
-      </motion.div>
-    </li>
-  );
-};
-
-const Education = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "center start"],
-  });
-
-  return (
-    <>
-      <AnimatedHeading className="pt-10">Education</AnimatedHeading>
-      <div
-        className="w-full md:w-[90%] lg:w-3/4 mx-auto relative mb-[50vh]"
-        ref={ref}
-      >
-        <motion.div
-          style={{ scaleY: scrollYProgress }}
-          className="absolute left-[19px] sm:left-7 md:left-9 top-1 sm:w-1 w-[2px] h-full bg-primary origin-top"
-        />
-        <ul className="w-full sm:ml-4 ml-2">
-          {allEducation.map((education, i) => (
-            <Details key={education.institution + i} {...education} />
-          ))}
-        </ul>
-      </div>
-    </>
-  );
-};
+            <p className="mt-1 font-medium opacity-70">
+              2019 - 2023 | Vandalur, Chennai
+            </p>
+          </div>
+        </article>
+      </Tilt>
+    </Reveal>
+  </>
+);
 
 export default Education;
-
-const allEducation = [
-  {
-    type: "Bachelor of Technology",
-    period: "2019 - 2023",
-    place: "Vandalur, Chennai",
-    info: "Graduated with a B.Tech in Computer Science Engineering.",
-    institution: "B.S.Abdur Rahman Crescent Institute of Science & Technology",
-    link: "https://crescent.education/",
-  },
-  {
-    type: "Higher Secondary",
-    period: "2017 - 2019",
-    place: "Pattukottai, Thanjavur",
-    info: "Completed Higher Secondary education.",
-    institution: "Abu Matriculation Higher Secondary School",
-  },
-];

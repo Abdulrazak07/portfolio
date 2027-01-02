@@ -1,78 +1,56 @@
 import { cn } from "@/lib/utils";
 import React, { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { useInView } from "framer-motion";
 
 type Props = {
   // Text is animated word by word; any other element gets its own line.
   children: React.ReactNode;
   className?: string;
+  as?: "h1" | "h2";
 };
 
-const quote = {
-  initial: {
-    opacity: 0,
-  },
-  animate: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.06,
-    },
-  },
-};
-
-const wordVariant = {
-  initial: {
-    opacity: 0,
-    y: 50,
-  },
-  animate: {
-    opacity: 1,
-    y: 0,
-    transiton: {
-      duration: 1,
-    },
-  },
-};
-
-const AnimatedHeading = (props: Props) => {
+const AnimatedHeading = ({
+  children,
+  className,
+  as: Heading = "h1",
+}: Props) => {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true });
+  // The h1 is on screen as soon as the page opens, so it plays right away
+  // instead of waiting for the page's scripts.
+  const isPlaying = Heading === "h1" || isInView;
+  const parts = React.Children.toArray(children).flatMap((child) =>
+    typeof child === "string" ? child.trim().split(/\s+/) : [child]
+  );
 
   return (
     <div
       ref={ref}
       className="w-full mx-auto py-2 flex items-center justify-center text-center overflow-hidden"
     >
-      <motion.h1
+      <Heading
         className={cn(
           "inline-block w-full font-bold capitalize mb-5 text-4xl sm:text-5xl md:text-6xl lg:text-8xl lg:mb-10",
-          props.className
+          className
         )}
-        variants={quote}
-        initial="initial"
-        animate={isInView ? "animate" : "initial"}
       >
-        {React.Children.toArray(props.children).flatMap((child, i) =>
-          typeof child === "string" ? (
-            child
-              .trim()
-              .split(/\s+/)
-              .map((word, j) => (
-                <motion.span
-                  key={`${i}-${j}`}
-                  className="inline-block"
-                  variants={wordVariant}
-                >
-                  {word}&nbsp;
-                </motion.span>
-              ))
-          ) : (
-            <motion.span key={i} className="block" variants={wordVariant}>
-              {child}
-            </motion.span>
-          )
-        )}
-      </motion.h1>
+        {parts.map((part, i) => (
+          <span
+            key={i}
+            className={cn(
+              "motion-safe:animate-rise-in-bounce",
+              typeof part === "string" ? "inline-block" : "block"
+            )}
+            style={{
+              animationDelay: `${i * 60}ms`,
+              animationPlayState: isPlaying ? "running" : "paused",
+            }}
+          >
+            {part}
+            {typeof part === "string" && i < parts.length - 1 && "\u00a0"}
+          </span>
+        ))}
+      </Heading>
     </div>
   );
 };

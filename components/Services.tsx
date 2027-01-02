@@ -1,43 +1,8 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import DrawnIcon from "./DrawnIcon";
 import Icons from "./Icons";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import Tilt from "./Tilt";
-
-// A line icon that draws itself when it scrolls into view.
-const DrawnIcon = ({ paths }: { paths: string[] }) => {
-  const ref = useRef<SVGSVGElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 1 });
-
-  return (
-    <svg
-      ref={ref}
-      aria-hidden
-      viewBox="0 0 24 24"
-      className="h-14 w-14 text-primary dark:text-bk-purple-300"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      {paths.map((path, i) => (
-        <motion.path
-          key={path}
-          d={path}
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={
-            isInView
-              ? { pathLength: 1, opacity: 1 }
-              : { pathLength: 0, opacity: 0 }
-          }
-          transition={{ duration: 1, delay: 0.3 + i * 0.25, ease: "easeInOut" }}
-        />
-      ))}
-    </svg>
-  );
-};
 
 const Services = () => (
   <section id="services" className="w-full scroll-mt-4 pt-16 sm:pt-24">

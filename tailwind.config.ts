@@ -23,6 +23,11 @@ const config: Config = {
         drift: "drift 18s ease-in-out infinite",
         "drift-reverse": "drift 24s ease-in-out infinite reverse",
         shine: "shine 5s ease-in-out infinite",
+        bob: "bob 5s ease-in-out infinite",
+        "rise-in": "rise-in 0.7s ease-out backwards",
+        "rise-in-bounce":
+          "rise-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards",
+        "pulse-ring": "pulse-ring 3s ease-out infinite",
       },
       keyframes: {
         "bounce-down": {
@@ -33,6 +38,17 @@ const config: Config = {
           "0%, 100%": { transform: "translate(0, 0)" },
           "33%": { transform: "translate(18vw, 12vh)" },
           "66%": { transform: "translate(6vw, 28vh)" },
+        },
+        bob: {
+          "0%, 100%": { transform: "translateY(-4px)" },
+          "50%": { transform: "translateY(4px)" },
+        },
+        "rise-in": {
+          from: { opacity: "0", transform: "translateY(60px)" },
+        },
+        "pulse-ring": {
+          "0%": { transform: "scale(1)", opacity: "0.6" },
+          "80%, 100%": { transform: "scale(2)", opacity: "0" },
         },
         shine: {
           "0%, 70%": { transform: "translateX(-200%) skewX(-15deg)" },
@@ -45,13 +61,13 @@ const config: Config = {
       backgroundImage: {
         glow: "radial-gradient(closest-side, hsl(var(--primary)), transparent)",
         circular:
-          "repeating-radial-gradient(hsl(var(--primary)) 2px,hsl(var(--background)) 5px,hsl(var(--background)) 40px)",
+          "repeating-radial-gradient(hsl(var(--primary)) 2px,transparent 5px,transparent 40px)",
         "circular-sm":
-          "repeating-radial-gradient(hsl(var(--primary)) 2px,hsl(var(--background)) 5px,hsl(var(--background)) 60px)",
+          "repeating-radial-gradient(hsl(var(--primary)) 2px,transparent 5px,transparent 60px)",
         "circular-md":
-          "repeating-radial-gradient(hsl(var(--primary)) 2px,hsl(var(--background)) 5px,hsl(var(--background)) 80px)",
+          "repeating-radial-gradient(hsl(var(--primary)) 2px,transparent 5px,transparent 80px)",
         "circular-lg":
-          "repeating-radial-gradient(hsl(var(--primary)) 2px,hsl(var(--background)) 5px,hsl(var(--background)) 100px)",
+          "repeating-radial-gradient(hsl(var(--primary)) 2px,transparent 5px,transparent 100px)",
       },
       colors: {
         background: "hsl(var(--background))",

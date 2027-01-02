@@ -33,7 +33,7 @@ const BulletIcon = ({ reference }: { reference: RefObject<HTMLLIElement> }) => {
           cy="50"
           r="10"
           pathLength="1"
-          className="animate-pulse stroke-1 fill-primary"
+          className="motion-safe:animate-pulse stroke-1 fill-primary"
         />
       </svg>
     </figure>
