@@ -4,6 +4,7 @@ import Icons from "../Icons";
 import { motion } from "framer-motion";
 import { ThemeToggle } from "./ThemeToggle";
 import { useState } from "react";
+import { WHATSAPP_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const Header = () => {
@@ -110,6 +111,9 @@ const Header = () => {
             >
               <Icons.instagram className="w-6" />
             </IconLink>
+            <IconLink href={WHATSAPP_URL} target="_blank" type="WhatsApp">
+              <Icons.whatsapp className="w-6" />
+            </IconLink>
           </nav>
         </motion.div>
       )}
@@ -134,7 +138,7 @@ const Header = () => {
             className="hover:opacity-80"
           />
         </IconLink>
-        <nav className="flex flex-1 justify-end gap-8">
+        <nav className="flex flex-1 justify-end gap-5 lg:gap-8">
           <IconLink
               href="https://github.com/Abdulrazak07"
               target="_blank"
@@ -155,6 +159,9 @@ const Header = () => {
             type="Instagram"
           >
             <Icons.instagram className="w-6" />
+          </IconLink>
+          <IconLink href={WHATSAPP_URL} target="_blank" type="WhatsApp">
+            <Icons.whatsapp className="w-6" />
           </IconLink>
           <ThemeToggle />
         </nav>
