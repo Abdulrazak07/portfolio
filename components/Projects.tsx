@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { motion, useReducedMotion, useSpring } from "framer-motion";
+import { motion } from "framer-motion";
 import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
 import featherWood from "../public/featherWood.png";
@@ -9,6 +9,8 @@ import reasonableMovers from "../public/reasonableMovers.png";
 import tamilzo from "../public/tamilzo.png";
 import Icons from "./Icons";
 import Reveal from "./Reveal";
+import SectionHeading from "./SectionHeading";
+import Tilt from "./Tilt";
 
 type Project = {
   type: string;
@@ -20,38 +22,6 @@ type Project = {
   github?: string;
 };
 
-const spring = { stiffness: 200, damping: 20 };
-
-// Lifts a card and leans it towards the mouse. Cards stay still on touch
-// screens and for people who ask their device for less motion.
-const useTilt = (maxDegrees: number) => {
-  const reduceMotion = useReducedMotion();
-  const rotateX = useSpring(0, spring);
-  const rotateY = useSpring(0, spring);
-  const y = useSpring(0, spring);
-
-  const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (reduceMotion || event.pointerType !== "mouse") return;
-    const box = event.currentTarget.getBoundingClientRect();
-    const across = (event.clientX - box.left) / box.width - 0.5;
-    const down = (event.clientY - box.top) / box.height - 0.5;
-    rotateY.set(across * 2 * maxDegrees);
-    rotateX.set(down * -2 * maxDegrees);
-    y.set(-8);
-  };
-
-  const onPointerLeave = () => {
-    rotateX.set(0);
-    rotateY.set(0);
-    y.set(0);
-  };
-
-  return {
-    handlers: { onPointerMove, onPointerLeave },
-    style: { rotateX, rotateY, y, transformPerspective: 1000 },
-  };
-};
-
 const ProjectCard = ({
   type,
   title,
@@ -61,7 +31,6 @@ const ProjectCard = ({
   github,
   featured = false,
 }: Project & { featured?: boolean }) => {
-  const tilt = useTilt(featured ? 1 : 2);
   const picture = (
     <Image
       src={image}
@@ -85,77 +54,75 @@ const ProjectCard = ({
   );
 
   return (
-    <div className="h-full" {...tilt.handlers}>
-      <motion.div className="h-full" style={tilt.style}>
-        <article
+    <Tilt maxDegrees={featured ? 1 : 2}>
+      <article
+        className={cn(
+          "relative flex h-full w-full flex-col items-center sm:rounded-3xl sm:rounded-br-2xl lg:p-12 shadow-2xl bg-background ring-2 sm:p-8 rounded-2xl rounded-br-3xl p-4",
+          featured && "justify-between lg:flex-row"
+        )}
+      >
+        <div className="absolute top-0 sm:-right-3 -z-10 sm:h-[103%] sm:w-[101%] sm:rounded-[2.5rem] rounded-br-3xl -right-2 h-[102%] w-[100%] rounded-[1.5rem] bg-primary"></div>
+        {link ? (
+          <Link target="_blank" className={pictureClass} href={link}>
+            {picture}
+          </Link>
+        ) : (
+          <div className={pictureClass}>{picture}</div>
+        )}
+        <div
           className={cn(
-            "relative flex h-full w-full flex-col items-center sm:rounded-3xl sm:rounded-br-2xl lg:p-12 shadow-2xl bg-background ring-2 sm:p-8 rounded-2xl rounded-br-3xl p-4",
-            featured && "justify-between lg:flex-row"
+            "flex w-full flex-col items-start pt-6",
+            featured ? "lg:w-1/2 lg:pl-6 lg:pt-0" : "grow"
           )}
         >
-          <div className="absolute top-0 sm:-right-3 -z-10 sm:h-[103%] sm:w-[101%] sm:rounded-[2.5rem] rounded-br-3xl -right-2 h-[102%] w-[100%] rounded-[1.5rem] bg-primary"></div>
+          <span className="sm:text-xl font-medium text-primary dark:text-bk-purple-300 text-base">
+            {type}
+          </span>
           {link ? (
-            <Link target="_blank" className={pictureClass} href={link}>
-              {picture}
+            <Link
+              target="_blank"
+              className="underline-offset-2 hover:underline hover:bg-none dark:hover:bg-none"
+              href={link}
+            >
+              {heading}
             </Link>
           ) : (
-            <div className={pictureClass}>{picture}</div>
+            heading
           )}
-          <div
-            className={cn(
-              "flex w-full flex-col items-start pt-6",
-              featured ? "lg:w-1/2 lg:pl-6 lg:pt-0" : "grow"
-            )}
-          >
-            <span className="sm:text-xl font-medium text-primary dark:text-bk-purple-300 text-base">
-              {type}
-            </span>
-            {link ? (
-              <Link
-                target="_blank"
-                className="underline-offset-2 hover:underline hover:bg-none dark:hover:bg-none"
-                href={link}
-              >
-                {heading}
-              </Link>
-            ) : (
-              heading
-            )}
-            <p className="my-2 rounded-md font-medium text-sm sm:text-base">
-              {summary}
-            </p>
-            {(link || github) && (
-              <div
-                className={cn("flex items-center gap-4 pt-2", !featured && "mt-auto")}
-              >
-                {link && (
-                  <Link
-                    target="_blank"
-                    className="rounded-lg p-2 sm:px-6 sm:text-lg font-semibold px-4 text-base bg-primary text-primary-foreground hover:bg-none dark:hover:bg-none hover:text-primary dark:hover:text-secondary-foreground hover:shadow-lg hover:bg-secondary"
-                    aria-label={`Visit ${title}`}
-                    href={link}
-                  >
-                    Visit Project
-                  </Link>
-                )}
-                {github && (
-                  <motion.a
-                    target="_blank"
-                    className="w-10 hover:bg-none dark:hover:bg-none"
-                    aria-label={`${title} on GitHub`}
-                    href={github}
-                    whileHover={{ y: -2 }}
-                    whileTap={{ y: -2 }}
-                  >
-                    <Icons.github />
-                  </motion.a>
-                )}
-              </div>
-            )}
-          </div>
-        </article>
-      </motion.div>
-    </div>
+          <p className="my-2 rounded-md font-medium text-sm sm:text-base">
+            {summary}
+          </p>
+          {(link || github) && (
+            <div
+              className={cn("flex items-center gap-4 pt-2", !featured && "mt-auto")}
+            >
+              {link && (
+                <Link
+                  target="_blank"
+                  className="rounded-lg p-2 sm:px-6 sm:text-lg font-semibold px-4 text-base bg-primary text-primary-foreground hover:bg-none dark:hover:bg-none hover:text-primary dark:hover:text-secondary-foreground hover:shadow-lg hover:bg-secondary"
+                  aria-label={`Visit ${title}`}
+                  href={link}
+                >
+                  Visit Project
+                </Link>
+              )}
+              {github && (
+                <motion.a
+                  target="_blank"
+                  className="w-10 hover:bg-none dark:hover:bg-none"
+                  aria-label={`${title} on GitHub`}
+                  href={github}
+                  whileHover={{ y: -2 }}
+                  whileTap={{ y: -2 }}
+                >
+                  <Icons.github />
+                </motion.a>
+              )}
+            </div>
+          )}
+        </div>
+      </article>
+    </Tilt>
   );
 };
 
@@ -164,11 +131,7 @@ const Projects = () => {
 
   return (
     <section id="projects" className="w-full scroll-mt-4 pt-16 sm:pt-24">
-      <Reveal>
-        <h2 className="mb-10 text-center text-4xl font-bold sm:text-5xl md:text-6xl lg:mb-16">
-          Projects
-        </h2>
-      </Reveal>
+      <SectionHeading>Projects</SectionHeading>
       <div className="grid grid-cols-12 xl:gap-x-24 lg:gap-x-16 sm:gap-x-8 gap-x-0 gap-y-10 md:gap-y-20">
         <Reveal className="col-span-12">
           <ProjectCard {...featured} featured />
@@ -219,7 +182,7 @@ const projects: Project[] = [
     type: "Landing Page",
     title: "Kozhi Kari",
     summary:
-      "A landing page built with React, Typescript and Tailwind CSS and integrated with Telegram to receive feedback. It is a static site hosted on Vercel.",
+      "A landing page built with React, TypeScript and Tailwind CSS and integrated with Telegram to receive feedback. It is a static site hosted on Vercel.",
     link: "https://kozhi-kari.vercel.app/",
     image: kozhiKari,
   },

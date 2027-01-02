@@ -5,6 +5,7 @@ import AnimatedHeading from "@/components/AnimatedHeading";
 import Link from "next/link";
 import Icons from "@/components/Icons";
 import HireMe from "@/components/HireMe";
+import HowItWorks from "@/components/HowItWorks";
 import TransitionEffect from "@/components/TransitionEffect";
 import ContactForm from "@/components/ContactForm";
 import Glow from "@/components/Glow";
@@ -13,6 +14,7 @@ import Projects from "@/components/Projects";
 import Reveal from "@/components/Reveal";
 import RotatingWord from "@/components/RotatingWord";
 import Seo from "@/components/Seo";
+import Services from "@/components/Services";
 import { motion } from "framer-motion";
 
 export default function Home() {
@@ -96,7 +98,9 @@ export default function Home() {
       <Reveal className="mt-16 w-full max-w-4xl lg:mt-24">
         <Highlights />
       </Reveal>
+      <Services />
       <Projects />
+      <HowItWorks />
       <ContactForm />
     </>
   );

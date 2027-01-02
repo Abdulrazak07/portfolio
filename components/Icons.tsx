@@ -523,6 +523,21 @@ const Icons = {
       />
     </svg>
   ),
+  check: (props: IconProps) => (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={3}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      {...props}
+    >
+      <path d="M5 13l4 4L19 7" />
+    </svg>
+  ),
   arrowRight: (props: IconProps) => (
     <svg
       xmlns="http://www.w3.org/2000/svg"
