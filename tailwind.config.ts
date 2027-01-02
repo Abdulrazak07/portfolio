@@ -25,6 +25,7 @@ const config: Config = {
         shine: "shine 5s ease-in-out infinite",
         bob: "bob 5s ease-in-out infinite",
         "rise-in": "rise-in 0.7s ease-out backwards",
+        "rotate-word": "rotate-word 9s ease-in-out infinite backwards",
         "rise-in-bounce":
           "rise-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards",
         "pulse-ring": "pulse-ring 3s ease-out infinite",
@@ -45,6 +46,11 @@ const config: Config = {
         },
         "rise-in": {
           from: { opacity: "0", transform: "translateY(60px)" },
+        },
+        "rotate-word": {
+          "0%": { transform: "translateY(100%)", opacity: "0" },
+          "5.56%, 33.33%": { transform: "translateY(0)", opacity: "1" },
+          "38.89%, 100%": { transform: "translateY(-100%)", opacity: "0" },
         },
         "pulse-ring": {
           "0%": { transform: "scale(1)", opacity: "0.6" },

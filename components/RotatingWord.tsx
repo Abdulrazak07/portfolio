@@ -1,48 +1,39 @@
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { cn } from "@/lib/utils";
 
 type Props = {
-  words: string[];
+  // Exactly three, because the rotate-word animation gives each word a third
+  // of its time.
+  words: [string, string, string];
   // What screen readers and search engines get instead of the changing word.
   label: string;
 };
 
 // Shows one word at a time, on a line of its own so nothing around it moves.
-const RotatingWord = ({ words, label }: Props) => {
-  const [index, setIndex] = useState(0);
-  const reduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    if (reduceMotion) return;
-    const timer = setInterval(
-      () => setIndex((current) => (current + 1) % words.length),
-      2500
-    );
-    return () => clearInterval(timer);
-  }, [reduceMotion, words.length]);
-
-  return (
-    <>
-      <span className="sr-only">{label} </span>
-      <span
-        aria-hidden
-        className="relative block h-[1.25em] overflow-hidden leading-[1.25em] text-primary dark:text-bk-purple-300"
-      >
-        <AnimatePresence initial={false}>
-          <motion.span
-            key={words[index]}
-            className="absolute inset-x-0 whitespace-nowrap"
-            initial={{ y: "100%", opacity: 0 }}
-            animate={{ y: "0%", opacity: 1 }}
-            exit={{ y: "-100%", opacity: 0 }}
-            transition={{ duration: 0.5, ease: "easeInOut" }}
-          >
-            {words[index]}
-          </motion.span>
-        </AnimatePresence>
-      </span>
-    </>
-  );
-};
+// Uses one CSS animation instead of a timer: in a background tab timers keep
+// running while animations stop, which left words stuck on top of each other.
+const RotatingWord = ({ words, label }: Props) => (
+  <>
+    <span className="sr-only">{label} </span>
+    <span
+      aria-hidden
+      className="relative block h-[1.25em] overflow-hidden leading-[1.25em] text-primary dark:text-bk-purple-300"
+    >
+      {words.map((word, i) => (
+        <span
+          key={word}
+          className={cn(
+            "absolute inset-x-0 whitespace-nowrap motion-safe:animate-rotate-word",
+            i > 0 && "opacity-0"
+          )}
+          // Three seconds apart. The first skips its half-second entrance, so
+          // it is already in place when the page opens.
+          style={{ animationDelay: `${i * 3 - 0.5}s` }}
+        >
+          {word}
+        </span>
+      ))}
+    </span>
+  </>
+);
 
 export default RotatingWord;
