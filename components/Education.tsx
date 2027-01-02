@@ -35,7 +35,7 @@ const Details = ({
         <h3 className="capitalize font-bold md:text-2xl sm:text-xl text-lg">
           {type}&nbsp;
           {link ? (
-            <a className="capitalize text-primary" href={link} target="_blank">
+            <a className="capitalize text-primary dark:text-bk-purple-300" href={link} target="_blank">
               @{institution}
             </a>
           ) : (

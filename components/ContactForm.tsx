@@ -16,6 +16,7 @@ import { Textarea } from "./ui/textarea";
 import { Button } from "./ui/button";
 import React from "react";
 import { cn } from "@/lib/utils";
+import { EMAIL } from "@/lib/site";
 
 const productSchema = z.object({
   firstName: z
@@ -85,7 +86,7 @@ export default function Contact() {
     } catch (error) {
       setNotification({
         type: "error",
-        message: "Something went wrong. Please try again later.",
+        message: `Sorry, your message was not sent. Please email me at ${EMAIL} instead.`,
       });
     }
   }
@@ -110,9 +111,23 @@ export default function Contact() {
       <h2 className="text-4xl my-7 font-semibold text-left md:text-5xl pt-20">
         Let&apos;s work together
       </h2>
+      <p className="mb-4 font-medium">
+        Tell me what you need below, or email me at{" "}
+        <a className="break-words underline" href={`mailto:${EMAIL}`}>
+          {EMAIL}
+        </a>
+        .
+      </p>
 
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit) as unknown as undefined}>
+        <form
+          noValidate
+          onSubmit={
+            form.handleSubmit(onSubmit, () =>
+              setNotification(null)
+            ) as unknown as undefined
+          }
+        >
           <FormField
             name="firstName"
             control={form.control}
@@ -120,7 +135,7 @@ export default function Contact() {
               <FormItem className="py-2 md:w-1/2 md:inline-block md:pe-2 align-top">
                 
                 <FormControl>
-                  <Input style={{ minHeight: '60px', borderRadius:'15px'}} placeholder="First name" {...field} />
+                  <Input style={{ minHeight: '60px', borderRadius:'15px'}} aria-label="First name" placeholder="First name" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -133,7 +148,7 @@ export default function Contact() {
             render={({ field }) => (
               <FormItem className="py-2 md:w-1/2 md:inline-block md:pe-2 align-top">
                 <FormControl>
-                  <Input style={{ minHeight: '60px', borderRadius:'15px' }} placeholder="Last name" {...field} />
+                  <Input style={{ minHeight: '60px', borderRadius:'15px' }} aria-label="Last name (optional)" placeholder="Last name (optional)" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -147,7 +162,7 @@ export default function Contact() {
             render={({ field }) => (
               <FormItem  className="py-2">
                 <FormControl>
-                  <Input style={{ minHeight: '60px', borderRadius:'15px' }} placeholder="Email" {...field} />
+                  <Input style={{ minHeight: '60px', borderRadius:'15px' }} type="email" aria-label="Email" placeholder="Email" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -161,6 +176,7 @@ export default function Contact() {
                 <FormControl>
                   <Textarea
                   style={{ minHeight: '60px', borderRadius:'15px' }} 
+                    aria-label="Message"
                     placeholder="Hello, I would like to hire you for my project..."
                     {...field}
                     value={field.value ?? ""}
@@ -187,9 +203,9 @@ export default function Contact() {
 
           <Button
             disabled={form.formState.isSubmitting}
-            className="group mt-2 md:mt-5"
+            className="group mt-2 md:mt-5 dark:hover:text-foreground"
           >
-            Shoot 
+            Send message
             {form.formState.isSubmitting ? (
               <div className=" ms-2 h-4 w-4 animate-spin rounded-full border-b-2 border-primary-foreground group-hover:border-primary"></div>
             ) : (

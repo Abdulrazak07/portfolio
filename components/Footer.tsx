@@ -7,7 +7,7 @@ const Footer = () => {
       <span>2027 © All Rights Reserved.</span>
       <div className="flex items-center">
         Built with
-        <span className="text-primary text-2xl px-1 dark:text-primaryDark">
+        <span className="text-primary text-2xl px-1 dark:text-bk-purple-300">
           ♡
         </span>
         by&nbsp;

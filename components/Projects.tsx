@@ -73,7 +73,7 @@ const ProjectCard = ({
             featured ? "lg:w-1/2 lg:pl-6 lg:pt-0" : "grow"
           )}
         >
-          <span className="sm:text-xl font-medium text-primary text-base">
+          <span className="sm:text-xl font-medium text-primary dark:text-bk-purple-300 text-base">
             {type}
           </span>
           {link ? (
@@ -97,7 +97,7 @@ const ProjectCard = ({
               {link && (
                 <Link
                   target="_blank"
-                  className="rounded-lg p-2 sm:px-6 sm:text-lg font-semibold px-4 text-base bg-primary text-primary-foreground hover:bg-none dark:hover:bg-none hover:text-primary hover:shadow-lg hover:bg-secondary"
+                  className="rounded-lg p-2 sm:px-6 sm:text-lg font-semibold px-4 text-base bg-primary text-primary-foreground hover:bg-none dark:hover:bg-none hover:text-primary dark:hover:text-secondary-foreground hover:shadow-lg hover:bg-secondary"
                   aria-label={`Visit ${title}`}
                   href={link}
                 >
@@ -184,7 +184,7 @@ const projects: Project[] = [
     type: "Landing Page",
     title: "Kozhi Kari",
     summary:
-      "A landing page built with React, Typescript and Tailwind CSS and integrated with Telegram to receive feedbacks. It is a static site hosted on Vercel.",
+      "A landing page built with React, Typescript and Tailwind CSS and integrated with Telegram to receive feedback. It is a static site hosted on Vercel.",
     link: "https://kozhi-kari.vercel.app/",
     image: kozhiKari,
   },

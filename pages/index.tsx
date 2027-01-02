@@ -5,11 +5,12 @@ import AnimatedHeading from "@/components/AnimatedHeading";
 import Link from "next/link";
 import Icons from "@/components/Icons";
 import HireMe from "@/components/HireMe";
-import Head from "next/head";
 import TransitionEffect from "@/components/TransitionEffect";
 import ContactForm from "@/components/ContactForm";
+import Highlights from "@/components/Highlights";
 import Projects from "@/components/Projects";
 import Reveal from "@/components/Reveal";
+import Seo from "@/components/Seo";
 import { motion } from "framer-motion";
 
 export default function Home() {
@@ -22,55 +23,56 @@ export default function Home() {
 
   return (
     <>
-      <Head>
-        <title>Home</title>
-        <meta name="description" content="Abdul Razak's Home Page" />
-      </Head>
+      <Seo
+        title="Abdul Razak | Freelance Web Developer"
+        description="I design and build fast, modern business websites, online stores and web apps, from first idea to launch."
+        path="/"
+      />
       <TransitionEffect />
-      <section className="grid grid-cols-8 md:gap-16 pt-16">
-        <div className="items-start justify-start lg:col-span-4 col-span-8">
-          <AnimatedHeading className="xl:text-6xl md:text-left lg:text-5xl md:text-4xl text-3xl text-center">
-            Hello, I&apos;m Razak 👋. A passionate web dev who is keen on
-            learning new tech.
-          </AnimatedHeading>
-          <Reveal delay={0.8}>
-            <p className="my-4 font-medium md:text-left text-center">
-              I am a web developer with a passion for building web applications.
-              I enjoy learning new technologies and building projects with them.
+      <section className="grid w-full grid-cols-8 items-center gap-y-10 pt-8 lg:gap-x-16 lg:pt-12">
+        <div className="lg:col-span-4 col-span-8">
+          <Reveal>
+            <p className="mb-2 text-center text-xl font-semibold lg:text-left lg:text-2xl">
+              Hi, I&apos;m Razak 👋
             </p>
-            <div className="flex items-center justify-center md:justify-normal md:self-start mt-2">
+          </Reveal>
+          <AnimatedHeading className="mb-2 normal-case text-center text-4xl sm:text-5xl md:text-5xl lg:mb-4 lg:text-left lg:text-5xl xl:text-6xl">
+            I build fast, modern websites that bring you customers.
+          </AnimatedHeading>
+          <Reveal delay={0.6}>
+            <p className="text-center text-lg font-medium lg:text-left">
+              I design and build business websites, online stores and web apps,
+              from first idea to launch.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
               <Link
-                href="/razak-s-resume.pdf"
-                className="flex items-center rounded-lg border-2 border-solid bg-primary py-2 px-4 md:py-2.5 lg:px-6 text-lg font-semibold
-            capitalize text-primary-foreground hover:border-primary hover:bg-transparent hover:text-primary
-            md:p-2 md:px-4 md:text-base hover:bg-none dark:hover:bg-none"
-                target="_blank"
-                download
+                href="/#contact"
+                className="rounded-lg border-2 border-primary bg-primary px-4 py-2.5 font-semibold text-primary-foreground hover:bg-transparent hover:bg-none hover:text-primary dark:hover:bg-none dark:hover:text-foreground sm:px-6 sm:text-lg"
               >
-                Resume
-                <Icons.externalLink className="inline-block ms-1" width={20} />
+                Start a project
               </Link>
-              <Link href="/#contact" className="ms-5 underline">
-                Contact
+              <Link
+                href="/#projects"
+                className="flex items-center gap-2 rounded-lg border-2 border-primary px-4 py-2.5 font-semibold hover:bg-primary hover:bg-none hover:text-primary-foreground dark:hover:bg-none sm:px-6 sm:text-lg"
+              >
+                See my work
+                <Icons.arrowRight className="rotate-90 fill-current motion-safe:animate-bounce-down" />
               </Link>
             </div>
           </Reveal>
         </div>
 
-        <Reveal
-          className="relative col-span-8 h-fit lg:col-span-4 my-5 sm:my-8 md:my-0"
-          delay={0.3}
-        >
+        <Reveal className="relative col-span-8 h-fit lg:col-span-4" delay={0.3}>
           <motion.div
             animate={{ y: [0, -12, 0] }}
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
           >
-            <div className="relative rounded-2xl p-8 border-2 border-primary bg-background">
+            <div className="relative rounded-2xl p-4 sm:p-8 border-2 border-primary bg-background">
               <div className="absolute top-0 -right-3 -z-10 w-[102%] h-[103%] rounded-[2rem] bg-primary" />
               <Image
                 src={profilePic}
                 alt="Abdul Razak"
-                className="rounded-2xl dark:brightness-75"
+                className="mx-auto rounded-2xl dark:brightness-75"
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
@@ -79,13 +81,9 @@ export default function Home() {
           <HireMe className="absolute -bottom-16 -left-10 hidden lg:block" />
         </Reveal>
       </section>
-      <Link
-        href="/#projects"
-        className="mt-10 flex flex-col items-center gap-2 font-semibold hover:bg-none dark:hover:bg-none hover:text-primary"
-      >
-        See my work
-        <Icons.arrowRight className="rotate-90 fill-current motion-safe:animate-bounce-down" />
-      </Link>
+      <Reveal className="mt-16 w-full max-w-4xl lg:mt-24">
+        <Highlights />
+      </Reveal>
       <Projects />
       <ContactForm />
     </>

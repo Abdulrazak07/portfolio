@@ -1,11 +1,11 @@
 import AnimatedHeading from "@/components/AnimatedHeading";
-import Head from "next/head";
 import Image from "next/image";
 import profilePic from "../public/aboutPic.jpeg";
 import Skills from "@/components/Skills";
 import Experience from "@/components/Experience";
 import Education from "@/components/Education";
 import Highlights from "@/components/Highlights";
+import Seo from "@/components/Seo";
 import TransitionEffect from "@/components/TransitionEffect";
 // import ParticleComponent from "@/background_animination/js";
 // import ParticleBackgroundEffect from "@/components/ParticleBackgroundEffect";
@@ -13,10 +13,11 @@ import TransitionEffect from "@/components/TransitionEffect";
 const About = () => {
   return (
     <>
-      <Head>
-        <title>About</title>
-        <meta name="description" content="About Abdul Razak" />
-      </Head>
+      <Seo
+        title="About Abdul Razak | Freelance Web Developer"
+        description="Abdul Razak is a full-stack web developer based in India. See his skills, experience and education."
+        path="/about"
+      />
       <TransitionEffect />
       <AnimatedHeading>A little about me</AnimatedHeading>
       <section className="grid grid-cols-8 md:gap-16">
@@ -30,9 +31,9 @@ const About = () => {
             experiences.
           </p>
           <p className="my-4 font-medium">
-            I believe that good application is not just about how it looks but
-            also about how it works and how fast it loads. I work with keeping
-            these things in mind.
+            I believe a good application is not just about how it looks, but
+            also about how it works and how fast it loads. I keep that in mind
+            in everything I build.
           </p>
           <p className="font-medium">
             Whether I&apos;m working on a web app, mobile app, or a hybrid app,
@@ -50,15 +51,7 @@ const About = () => {
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 50vw"
           />
         </div>
-        <div className="flex justify-between col-span-8  items-center text-center">
-          {highlights.map((highlight, i) => (
-            <Highlights
-              key={i}
-              digit={highlight.digit}
-              description={highlight.description}
-            />
-          ))}
-        </div>
+        <Highlights className="col-span-8" />
       </section>
       <Skills />
       <Experience />
@@ -68,18 +61,3 @@ const About = () => {
 };
 
 export default About;
-
-const highlights = [
-  {
-    digit: 10,
-    description: "Projects Completed",
-  },
-  {
-    digit: 8,
-    description: "Happy Clients",
-  },
-  {
-    digit: 3,
-    description: "Years of Experience",
-  },
-];

@@ -34,7 +34,7 @@ const Details = ({
       >
         <h3 className="capitalize font-bold md:text-2xl sm:text-xl text-lg">
           {position}&nbsp;
-          <a className="capitalize text-primary" href={link} target="_blank">
+          <a className="capitalize text-primary dark:text-bk-purple-300" href={link} target="_blank">
             @{company}
           </a>
         </h3>
@@ -89,6 +89,6 @@ const experiences = [
     link: "https://francium.tech/",
     period: "2023 - 2025",
     address: "Padur, Chennai",
-    work: "Worked mostly as Front End Engineer, Gained immense knowledge on working with large scale applications, (Fi Navigator) Was able to work on multiple Repos, (Libraries, CMS, API, etc) and had opportunity to fix several bugs and develop debugging skills.",
+    work: "Worked mostly as a front-end engineer on large-scale applications (Fi Navigator). Contributed to multiple repositories, including libraries, a CMS and APIs, fixing bugs and building strong debugging skills.",
   },
 ];

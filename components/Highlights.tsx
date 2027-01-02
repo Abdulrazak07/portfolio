@@ -2,28 +2,41 @@ import React, { useEffect, useRef } from "react";
 import { useInView, useSpring } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-type Props = {
-  digit: number;
-  description: string;
-  className?: string;
-};
+const highlights = [
+  {
+    digit: 10,
+    description: "Projects Completed",
+  },
+  {
+    digit: 8,
+    description: "Happy Clients",
+  },
+  {
+    digit: 3,
+    description: "Years of Experience",
+  },
+];
 
-const Highlights = ({ digit, description, className }: Props) => (
+const Highlights = ({ className }: { className?: string }) => (
   <div
     className={cn(
-      "flex flex-col xl:items-end justify-center items-center",
+      "flex w-full items-start justify-between text-center",
       className
     )}
   >
-    <span className="inline-block lg:text-7xl font-bold md:text-6xl sm:text-5xl text-4xl">
-      <span>
-        <AnimatedNumbers digit={digit} />
-      </span>
-      +
-    </span>
-    <h2 className="mb-4 xl:text-xl font-medium capitalize text-dark/75 dark:text-light/75  md:text-center md:text-lg sm:text-base text-sm">
-      {description}
-    </h2>
+    {highlights.map(({ digit, description }) => (
+      <div key={description} className="flex flex-1 flex-col items-center px-1">
+        <span className="inline-block lg:text-7xl font-bold md:text-6xl sm:text-5xl text-4xl">
+          <span>
+            <AnimatedNumbers digit={digit} />
+          </span>
+          +
+        </span>
+        <p className="mb-4 xl:text-xl font-medium capitalize md:text-lg sm:text-base text-sm">
+          {description}
+        </p>
+      </div>
+    ))}
   </div>
 );
 

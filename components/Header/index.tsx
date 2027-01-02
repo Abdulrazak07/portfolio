@@ -51,7 +51,7 @@ const Header = () => {
       <IconLink
         href="/"
         className="absolute left-[50%] top-2 translate-x-[-50%] hover:bg-none dark:hover:bg-none"
-        type="Home"
+        type="home page"
       >
         <Image
           src="/logo.png"
@@ -77,6 +77,9 @@ const Header = () => {
             </MobileNavItem>
             <MobileNavItem onClick={onMobileLinkClick} href="/#projects">
               Projects
+            </MobileNavItem>
+            <MobileNavItem onClick={onMobileLinkClick} href="/#contact">
+              Contact
             </MobileNavItem>
             {/* <MobileNavItem
               onClick={onMobileLinkClick}
@@ -111,16 +114,17 @@ const Header = () => {
         </motion.div>
       )}
       <div className="hidden md:flex items-center justify-between w-full">
-        <nav className="flex gap-5">
+        <nav className="flex flex-1 gap-5">
           <NavItem href="/">Home</NavItem>
           <NavItem href="/about">About</NavItem>
           <NavItem href="/#projects">Projects</NavItem>
+          <NavItem href="/#contact">Contact</NavItem>
           {/* <NavItem href={process.env.NEXT_PUBLIC_BLOG_URL || "/"}>Blog</NavItem> */}
         </nav>
         <IconLink
           href="/"
           className="absolute left-[50%] top-2 translate-x-[-50%] hover:bg-none dark:hover:bg-none"
-          type="Home"
+          type="home page"
         >
           <Image
             src="/logo.png"
@@ -130,7 +134,7 @@ const Header = () => {
             className="hover:opacity-80"
           />
         </IconLink>
-        <nav className="flex gap-8">
+        <nav className="flex flex-1 justify-end gap-8">
           <IconLink
               href="https://github.com/Abdulrazak07"
               target="_blank"
@@ -168,7 +172,7 @@ const IconLink = (
       className="hover:bg-none dark:hover:bg-none"
       whileHover={{ y: -2 }}
       whileTap={{ y: -2 }}
-      aria-label={"Visit my" + props.type}
+      aria-label={"Visit my " + props.type}
     >
       {props.children}
     </motion.a>
