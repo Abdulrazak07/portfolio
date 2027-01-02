@@ -39,58 +39,83 @@ const Skills = () => {
         >
           Web
         </motion.div>
-        <Skill skill="React" x="0" y="-40vh" url="https://reactjs.org/" />
-        <Skill skill="Matplotlib" x="0" y="40vh" url="https://matplotlib.org/" />
-        <Skill skill="Vue" x="-10vw" y="10vh" url="https://vuejs.org/" />
-        <Skill skill="Nuxt" x="10vw" y="-10vh" url="https://nuxtjs.org/" />
         <Skill
-          skill="Rails"
-          x="-15vw"
-          y="-15vh"
-          url="https://rubyonrails.org/"
+          skill="React"
+          x="0"
+          y="-40vh"
+          url="https://react.dev/"
+        />
+        <Skill
+          skill="Next.js"
+          x="-20vw"
+          y="-30vh"
+          url="https://nextjs.org/"
+        />
+        <Skill
+          skill="TypeScript"
+          x="20vw"
+          y="-30vh"
+          url="https://www.typescriptlang.org/"
         />
         <Skill
           skill="HTML"
-          x="15vw"
-          y="15vh"
+          x="0"
+          y="-21vh"
           url="https://developer.mozilla.org/en-US/docs/Web/HTML"
         />
         <Skill
+          skill="JavaScript"
+          x="-28vw"
+          y="-13vh"
+          url="https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+        />
+        <Skill
           skill="CSS"
-          x="-20vw"
-          y="20vh"
+          x="28vw"
+          y="-13vh"
           url="https://developer.mozilla.org/en-US/docs/Web/CSS"
         />
-        <Skill skill="Seaborn" x="20vw" y="-20vh" url="https://seaborn.pydata.org/" />
         <Skill
-          skill="Javascript"
-          x="-25vw"
-          y="-25vh"
-          url="https://www.javascript.com/"
+          skill="Vue"
+          x="-15vw"
+          y="3vh"
+          url="https://vuejs.org/"
         />
         <Skill
-          skill="Typescript"
-          x="25vw"
-          y="25vh"
-          url="https://www.typescriptlang.org/"
+          skill="Nuxt"
+          x="15vw"
+          y="3vh"
+          url="https://nuxt.com/"
         />
-        <Skill skill="Pandas" x="-32vw" y="32vh" url="https://pandas.pydata.org/" />
-        <Skill skill="Numpy" x="32vw" y="-32vh" url="https://numpy.org/doc/" />
-        <Skill skill="Vuetify" x="-25vw" y="0" url="https://vuetifyjs.com/" />
-        <Skill
-          skill="Sklearn"
-          x="25vw"
-          y="0"
-          url="https://scikit-learn.org/stable/"
-        />
-        <Skill skill="Linux" x="0" y="-25vh" url="https://www.linux.org/" />
-        <Skill skill="Git" x="0" y="25vh" url="https://git-scm.com/" />
-        <Skill skill="Next.js" x="-15vw" y="-34vh" url="https://nextjs.org/" />
         <Skill
           skill="Tailwind"
-          x="15vw"
-          y="34vh"
+          x="-28vw"
+          y="18vh"
           url="https://tailwindcss.com/"
+        />
+        <Skill
+          skill="Rails"
+          x="28vw"
+          y="18vh"
+          url="https://rubyonrails.org/"
+        />
+        <Skill
+          skill="Vuetify"
+          x="0"
+          y="21vh"
+          url="https://vuetifyjs.com/"
+        />
+        <Skill
+          skill="Git"
+          x="-16vw"
+          y="33vh"
+          url="https://git-scm.com/"
+        />
+        <Skill
+          skill="Linux"
+          x="16vw"
+          y="33vh"
+          url="https://www.linux.org/"
         />
       </div>
     </>

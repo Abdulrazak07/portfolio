@@ -86,7 +86,7 @@ const allEducation = [
     type: "Bachelor of Technology",
     period: "2019 - 2023",
     place: "Vandalur, Chennai",
-    info: "Graduated in B.Tech. Computer Science Engineering with 7.0 CGPA. ",
+    info: "Graduated with a B.Tech in Computer Science Engineering.",
     institution: "B.S.Abdur Rahman Crescent Institute of Science & Technology",
     link: "https://crescent.education/",
   },
@@ -94,7 +94,7 @@ const allEducation = [
     type: "Higher Secondary",
     period: "2017 - 2019",
     place: "Pattukottai, Thanjavur",
-    info: "Completed Higher Secondary with a total percentage of 65%.",
+    info: "Completed Higher Secondary education.",
     institution: "Abu Matriculation Higher Secondary School",
   },
 ];
